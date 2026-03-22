@@ -1,11 +1,11 @@
 import { apiClient } from '@/lib/api-client';
-import { Device, WeatherData, WeatherHistory } from '@/types/weather';
+import { Device, WeatherData } from '@/types/weather';
 
 export const weatherService = {
   // Lấy danh sách thiết bị
   getDevices: async (): Promise<Device[]> => {
     // Gọi API thật, fallback mock nếu API chưa chuẩn
-    return apiClient.get('/devices').then(res => res as any as Device[]).catch(() => [
+    return apiClient.get('/devices').then((res: unknown) => res as Device[]).catch(() => [
       { id: 'dev-01', name: 'Ban công', type: 'outdoor', isActive: true },
       { id: 'dev-02', name: 'Phòng khách', type: 'indoor', isActive: true }
     ]);
@@ -13,7 +13,7 @@ export const weatherService = {
 
   // Lấy thời tiết hiện tại của một thiết bị
   getCurrentWeather: async (deviceId: string): Promise<WeatherData> => {
-    return apiClient.get(`/weather/current?deviceId=${deviceId}`).then(res => res as any as WeatherData).catch(() => ({
+    return apiClient.get(`/weather/current?deviceId=${deviceId}`).then((res: unknown) => res as WeatherData).catch(() => ({
       deviceId,
       temperature: 28.5 + (Math.random() * 2),
       humidity: 65 + (Math.random() * 10),
@@ -25,7 +25,7 @@ export const weatherService = {
 
   // Lấy lịch sử 24h qua
   getWeatherHistory24h: async (deviceId: string): Promise<WeatherData[]> => {
-    return apiClient.get(`/weather/history?deviceId=${deviceId}&range=24h`).then(res => res as any as WeatherData[]).catch(() => {
+    return apiClient.get(`/weather/history?deviceId=${deviceId}&range=24h`).then((res: unknown) => res as WeatherData[]).catch(() => {
       // Data Mock cho 24h
       const data: WeatherData[] = [];
       const now = new Date();

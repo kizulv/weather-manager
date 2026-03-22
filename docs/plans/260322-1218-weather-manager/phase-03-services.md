@@ -1,5 +1,5 @@
 # Phase 03: Services (API & HA)
-Status: ⬜ Pending
+Status: ✅ Complete
 Dependencies: Phase 02
 
 ## Objective
@@ -32,8 +32,8 @@ Xây dựng lớp Services xử lý việc lấy dữ liệu thời tiết thự
 - `src/components/settings/ha-config.tsx`
 
 ## Test Criteria
-- [ ] Render JSON dữ liệu thời tiết giả/thật trên console thành công.
-- [ ] Nút "Test Connection" trên trang Cài đặt báo "Thành công" khi gọi đúng HA URL.
+- [x] Render JSON dữ liệu thời tiết giả/thật trên console thành công.
+- [x] Nút "Test Connection" trên trang Cài đặt báo "Thành công" khi gọi đúng HA URL.
 
 ---
 Next Phase: Phase 04 - Triggers & Logic Engine

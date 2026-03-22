@@ -15,16 +15,25 @@ import { Button } from "@/components/ui/button";
 export function HaConfig() {
   const { haUrl, haToken, updateHaConfig } = useSettingsStore();
 
-  const [url, setUrl] = useState("");
-  const [token, setToken] = useState("");
+  const [url, setUrl] = useState(haUrl);
+  const [token, setToken] = useState(haToken);
   const [isTesting, setIsTesting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
-  // Load config lần đầu
+  // Đồng bộ mỗi khi zustand thay đổi ngầm phía sau (nếu có)
   useEffect(() => {
-    setUrl(haUrl);
-    setToken(haToken);
-  }, [haUrl, haToken]);
+    if (url !== haUrl) {
+      const timer = setTimeout(() => setUrl(haUrl), 0);
+      return () => clearTimeout(timer);
+    }
+  }, [haUrl, url, setUrl]);
+
+  useEffect(() => {
+    if (token !== haToken) {
+      const timer = setTimeout(() => setToken(haToken), 0);
+      return () => clearTimeout(timer);
+    }
+  }, [haToken, token, setToken]);
 
   const handleSave = () => {
     updateHaConfig(url, token);

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { LogicEngineProvider } from "@/components/providers/logic-provider";
 import { Toaster } from "@/components/ui/sonner";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -20,7 +21,9 @@ export default function RootLayout({
     <html lang="vi" suppressHydrationWarning className="dark">
       <body className={`${inter.className} min-h-screen bg-slate-950 text-slate-50 antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          {children}
+          <LogicEngineProvider>
+            {children}
+          </LogicEngineProvider>
           <Toaster />
         </ThemeProvider>
       </body>

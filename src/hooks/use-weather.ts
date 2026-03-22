@@ -1,3 +1,5 @@
+"use client";
+
 import useSWR from 'swr';
 import { weatherService } from '@/services/weather.service';
 import { Device, WeatherData } from '@/types/weather';

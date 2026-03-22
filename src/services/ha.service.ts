@@ -20,11 +20,11 @@ export const haService = {
         return { success: true, message: 'Kết nối Home Assistant thành công' };
       }
       return { success: false, message: 'URL đúng nhưng phản hồi cấu trúc không quen thuộc' };
-    } catch (error: any) {
-      if (error.response?.status === 401) {
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error) && error.response?.status === 401) {
         return { success: false, message: 'Lỗi xác thực: Long-lived Token không hợp lệ' };
       }
-      return { success: false, message: `Không thể kết nối đến Home Assistant (${error.message})` };
+      return { success: false, message: `Không thể kết nối đến Home Assistant (${(error as Error).message})` };
     }
   },
 
@@ -45,9 +45,9 @@ export const haService = {
         }
       );
       return { success: true, data: response.data };
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Lỗi khi gọi HA Service', error);
-      return { success: false, error: error.message };
+      return { success: false, error: (error as Error).message };
     }
   }
 };
