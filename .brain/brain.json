@@ -1,10 +1,53 @@
 {
-  "project": {
-    "name": "Quản lý thời tiết",
-    "description": "Ứng dụng quản lý thời tiết từ dữ liệu đo cảm biến nhiệt độ, độ ẩm, mưa, cường độ ánh sáng",
-    "created_at": "2026-03-22T12:00:37+07:00"
+  "meta": {
+    "schema_version": "1.1.0",
+    "awf_version": "3.3.0"
   },
-  "tech_stack": [],
-  "features": [],
-  "decisions": []
+  "project": {
+    "name": "Weather Manager",
+    "type": "Smart Home Automation",
+    "status": "In Development (Phase 06 next)"
+  },
+  "tech_stack": {
+    "frontend": {
+      "framework": "Next.js 16 (App Router)",
+      "ui": "Tailwind CSS v4, shadcn/ui",
+      "charts": "Recharts"
+    },
+    "state": {
+      "management": "Zustand (Auth, Settings, Triggers)",
+      "fetching": "SWR"
+    },
+    "backend": {
+      "runtime": "Next.js API Routes",
+      "proxy": "Internal HA Proxy"
+    }
+  },
+  "api_endpoints": [
+    {
+      "path": "/api/ha",
+      "method": "POST",
+      "explained": "Proxy trung gian để giao tiếp với Home Assistant một cách bảo mật."
+    },
+    {
+      "path": "https://api.pcthanh.com/weather/current",
+      "explained": "Lấy dữ liệu thời tiết hiện tại từ các cảm biến thực tế."
+    }
+  ],
+  "features": [
+    "Theo dõi thời tiết Real-time",
+    "Biểu đồ lịch sử 24h",
+    "Hệ thống Trigger tự động điều khiển thiết bị",
+    "Giao diện Dashboard Responsive DarkMode"
+  ],
+  "knowledge_items": {
+    "patterns": [
+      "Proxy Pattern for Home Assistant security",
+      "Interval Logic in LogicEngineProvider"
+    ],
+    "gotchas": [
+      "Token Home Assistant không được để lộ ở Frontend.",
+      "Logic Engine cần được kích hoạt thủ công trong Provider."
+    ]
+  }
 }

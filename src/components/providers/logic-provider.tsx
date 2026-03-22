@@ -2,6 +2,9 @@
 
 import { useEffect } from "react";
 import { useDevices } from "@/hooks/use-weather";
+import { weatherService } from "@/services/weather.service";
+import { runTriggerLogic } from "@/lib/logic-engine";
+import { WeatherData } from "@/types/weather";
 
 /**
  * Component này không hiển thị gì cả, chịu trách nhiệm chạy Logic Engine
@@ -17,16 +20,29 @@ export function LogicEngineProvider({ children }: { children: React.ReactNode })
   useEffect(() => {
     const handleSync = async () => {
       if (devices.length > 0) {
-        // Giả lập lấy data current cho tất cả devices để chạy logic
-        // (Trong thực tế cần loop qua useCurrentWeather hoặc có API tổng hợp)
-        // Ở đây ta gọi logic engine với mảng rỗng để test cấu trúc
-        // và sẽ trigger thật khi Dashboard load data.
-        
-        // await runTriggerLogic(allWeatherData);
+        try {
+          // Fetch current weather for all devices
+          const weatherPromises = devices.map(device => 
+            weatherService.getCurrentWeather(device.id)
+          );
+          
+          const results = await Promise.all(weatherPromises);
+          const allWeatherData = results.filter((data): data is WeatherData => data !== null);
+          
+          if (allWeatherData.length > 0) {
+            console.log(`[LogicEngineProvider] Chạy logic cho ${allWeatherData.length} thiết bị`);
+            await runTriggerLogic(allWeatherData);
+          }
+        } catch (error) {
+          console.error('[LogicEngineProvider Sync Error]:', error);
+        }
       }
     };
 
-    const interval = setInterval(handleSync, 30000); // 30s check 1 lần
+    // Chạy ngay lần đầu
+    handleSync();
+
+    const interval = setInterval(handleSync, 60000); // 1 phút check 1 lần (tăng lên để tránh spam API)
     return () => clearInterval(interval);
   }, [devices]);
 
