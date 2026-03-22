@@ -1,5 +1,5 @@
 # Phase 02: Authentication & Core Setup
-Status: ⬜ Pending
+Status: ✅ Complete
 Dependencies: Phase 01
 
 ## Objective
@@ -34,8 +34,8 @@ Xây dựng luồng đăng nhập sử dụng API của `api.pcthanh.com` và l�
 - `src/middleware.ts` (Next.js middleware)
 
 ## Test Criteria
-- [ ] Gửi thông tin đúng, đăng nhập thành công và chuyển hướng về `/`.
-- [ ] Token được gửi kèm trong header của các request sau.
+- [x] Gửi thông tin đúng, đăng nhập thành công và chuyển hướng về `/`.
+- [x] Token được gửi kèm trong header của các request sau.
 
 ---
 Next Phase: Phase 03 - Services (API & HA)

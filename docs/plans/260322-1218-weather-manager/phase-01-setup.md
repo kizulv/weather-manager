@@ -1,5 +1,5 @@
 # Phase 01: Project Setup
-Status: ⬜ Pending
+Status: ✅ Complete
 Dependencies: None
 
 ## Objective
@@ -31,8 +31,8 @@ Khởi tạo dự án Next.js, cài đặt các thư viện cần thiết (shadc
 - `.env.example` - Template các biến môi trường.
 
 ## Test Criteria
-- [ ] Chạy `npm run dev` không lỗi.
-- [ ] Hiển thị được UI cơ bản (ví dụ 1 button của shadcn/ui).
+- [x] Chạy `npm run dev` không lỗi.
+- [x] Hiển thị được UI cơ bản (ví dụ 1 button của shadcn/ui).
 
 ---
 Next Phase: Phase 02 - Authentication & Core Setup

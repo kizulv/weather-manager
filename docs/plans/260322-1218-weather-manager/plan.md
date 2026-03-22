@@ -16,8 +16,8 @@ Xây dựng Web App sử dụng Next.js để theo dõi dữ liệu cảm biến
 
 | Phase | Name | Status | Progress |
 |-------|------|--------|----------|
-| 01 | Setup Environment | ⬜ Pending | 0% |
-| 02 | Authentication & Core Setup | ⬜ Pending | 0% |
+| 01 | Setup Environment | ✅ Complete | 100% |
+| 02 | Authentication & Core Setup | ✅ Complete | 100% |
 | 03 | Services (API & HA) | ⬜ Pending | 0% |
 | 04 | Triggers & Logic Engine | ⬜ Pending | 0% |
 | 05 | Frontend UI (Dashboard) | ⬜ Pending | 0% |
